@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centered Article</title>
+    <title>Mock Hospital Red Teaming — Daniel Dobrenz</title>
     <style>
         body {
             margin: 0;
@@ -32,6 +32,57 @@
             margin: 1rem 0;
         }
     </style>
+
+<meta name="theme-color" content="#05070d">
+<style id="cyberpunk-crt-theme">
+  :root { color-scheme: dark; --bg:#05070d; --panel:rgba(8,18,32,.88); --cyan:#00f6ff; --magenta:#ff2bd6; --green:#39ff88; --text:#d9fff4; --muted:#9fd8d2; }
+  html { background: var(--bg) !important; }
+  body {
+    background-color: var(--bg) !important;
+    background-image: radial-gradient(circle at 50% -10%, rgba(0,246,255,.18), transparent 34rem), radial-gradient(circle at 85% 8%, rgba(255,43,214,.14), transparent 26rem), linear-gradient(rgba(0,246,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,246,255,.05) 1px, transparent 1px) !important;
+    background-size: auto, auto, 42px 42px, 42px 42px !important;
+    color: var(--text) !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace !important;
+    line-height: 1.65 !important;
+    padding: 24px 16px 48px !important;
+  }
+  body::before { content:""; position:fixed; inset:0; z-index:20; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.24) 0, rgba(0,0,0,.24) 1px, transparent 1px, transparent 4px); opacity:.55; }
+  body::after { content:""; position:fixed; inset:0; z-index:21; pointer-events:none; background:linear-gradient(rgba(0,246,255,.045), transparent 18%, transparent 82%, rgba(255,43,214,.045)), radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,.58) 100%); }
+  ::selection { background: var(--magenta); color: #05070d; }
+  .container, main, article, .jp-Notebook, .notebook, #notebook-container {
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    border: 1px solid rgba(0,246,255,.35) !important;
+    border-left: 4px solid var(--magenta) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 22px rgba(0,246,255,.10), inset 0 0 24px rgba(0,246,255,.04) !important;
+    max-width: 980px !important;
+    margin: 24px auto !important;
+    padding: 28px !important;
+  }
+  .jp-Cell, .cell, .jp-MarkdownCell, .jp-CodeCell { background: transparent !important; color: var(--text) !important; }
+  h1, h2, h3, h4, h5, h6 { color:#fff !important; text-shadow:1px 0 var(--magenta), -1px 0 var(--cyan), 0 0 14px rgba(0,246,255,.35) !important; }
+  h1 { letter-spacing:.04em; }
+  h2 { color: var(--cyan) !important; border-bottom:1px solid rgba(0,246,255,.25); padding-bottom:.3rem; }
+  p, li, td, th, div, span { color: inherit; }
+  a { color: var(--cyan) !important; text-decoration-color: rgba(255,43,214,.65) !important; text-underline-offset:3px; }
+  a:hover, a:focus-visible { color: var(--green) !important; text-shadow:0 0 10px rgba(57,255,136,.55); }
+  pre, code, .highlight, .jp-InputArea-editor, .input_area, .output_area {
+    background:#07111f !important;
+    color:#d9fff4 !important;
+    border:1px solid rgba(0,246,255,.28) !important;
+    border-radius:6px !important;
+    box-shadow: inset 0 0 18px rgba(0,246,255,.05) !important;
+  }
+  .highlight *, pre * { color: inherit !important; }
+  table { border-collapse: collapse !important; background: rgba(5,7,13,.55) !important; }
+  th { background: rgba(0,246,255,.12) !important; color:#fff !important; }
+  th, td { border:1px solid rgba(0,246,255,.25) !important; padding:.45rem .6rem !important; }
+  img { border:1px solid rgba(0,246,255,.55) !important; border-radius:6px; box-shadow:0 0 22px rgba(0,246,255,.22); filter:saturate(1.2) contrast(1.06); max-width:100%; height:auto; }
+  blockquote { border-left:4px solid var(--green) !important; background:rgba(57,255,136,.06) !important; color:var(--text) !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+
 </head>
 <body>
     <div class="container">

@@ -1,102 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Dobrenz - AI Cybersecurity and Data Scientist</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 1rem; /* Reduced for mobile */
-            padding: 0;
-            line-height: 1.6;
-            background-color: white;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh; /* Forces the body to take up full screen height */
-        }
-        header {
-            background-color: black;
-            color: white;
-            padding: 1rem 0;
-            text-align: center;
-        }
-        nav {
-            display: flex;
-            justify-content: center;
-            padding: 0.5rem 0;
-        }
-        nav a {
-            color: #000;
-            text-decoration: none;
-            margin: 0 1rem;
-            font-size: 1.2rem;
-        }
-        section {
-            padding: 2rem;
-            flex: 1; /* Pushes the footer down if content is short */
-        }
-        footer {
-            background-color: black;
-            color: white;
-            text-align: center;
-            padding: 1rem 0;
-            /* Removed absolute positioning */
-        }
-
-        /* Media query for larger screens */
-        @media (min-width: 768px) {
-            body {
-                margin: 3rem; /* Original margin for desktop */
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel Dobrenz — AI Security &amp; LLM Red Teaming</title>
+  <meta name="description" content="Daniel Dobrenz is a Certified AI Security Professional (CAISP) and data scientist focused on LLM red teaming, prompt-injection testing, and AI security evaluation.">
+  <meta property="og:title" content="Daniel Dobrenz — AI Security &amp; LLM Red Teaming">
+  <meta property="og:description" content="LLM red-teaming labs, prompt-injection testing, and evaluation-focused AI security work.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#05070d">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070d;
+      --panel: rgba(8, 18, 32, 0.84);
+      --cyan: #00f6ff;
+      --magenta: #ff2bd6;
+      --green: #39ff88;
+      --text: #d9fff4;
+      --muted: #9fd8d2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      margin: 0;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(0, 246, 255, 0.18), transparent 34rem),
+        radial-gradient(circle at 85% 8%, rgba(255, 43, 214, 0.14), transparent 26rem),
+        linear-gradient(rgba(0, 246, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 246, 255, 0.05) 1px, transparent 1px);
+      background-size: auto, auto, 42px 42px, 42px 42px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.24) 0, rgba(0, 0, 0, 0.24) 1px, transparent 1px, transparent 4px);
+      opacity: 0.55;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 21;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(0, 246, 255, 0.045), transparent 18%, transparent 82%, rgba(255, 43, 214, 0.045)),
+        radial-gradient(ellipse at center, transparent 54%, rgba(0, 0, 0, 0.58) 100%);
+    }
+    ::selection { background: var(--magenta); color: #05070d; }
+    header {
+      background: linear-gradient(135deg, rgba(0, 246, 255, 0.12), rgba(255, 43, 214, 0.10)), #070b16;
+      color: #eaffff;
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 246, 255, 0.55);
+      box-shadow: 0 0 32px rgba(0, 246, 255, 0.18), inset 0 -1px 0 rgba(255, 43, 214, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      letter-spacing: 0.06em;
+      text-shadow: 2px 0 var(--magenta), -2px 0 var(--cyan), 0 0 18px rgba(0, 246, 255, 0.75);
+      animation: crt-flicker 4.5s infinite steps(1, end);
+    }
+    header p {
+      margin: 0.25rem 0 1rem;
+      color: var(--green);
+      text-shadow: 0 0 10px rgba(57, 255, 136, 0.65);
+    }
+    header img {
+      border: 1px solid var(--cyan);
+      border-radius: 6px;
+      max-width: 200px;
+      height: auto;
+      box-shadow: 0 0 0 3px rgba(255, 43, 214, 0.18), 0 0 26px rgba(0, 246, 255, 0.35);
+      filter: saturate(1.25) contrast(1.08);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(5, 7, 13, 0.9);
+      border-bottom: 1px solid rgba(255, 43, 214, 0.45);
+      box-shadow: 0 0 18px rgba(255, 43, 214, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    nav a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      padding: 0.2rem 0.55rem;
+      text-shadow: 0 0 8px rgba(0, 246, 255, 0.55);
+    }
+    nav a:hover, nav a:focus-visible {
+      color: #fff;
+      border-color: rgba(0, 246, 255, 0.65);
+      box-shadow: inset 0 0 12px rgba(0, 246, 255, 0.16), 0 0 12px rgba(0, 246, 255, 0.22);
+      outline: none;
+    }
+    main { width: min(880px, 100%); margin: 0 auto; padding: 0 1.25rem 2rem; flex: 1; position: relative; z-index: 1; }
+    section { padding: 1.75rem 0 0.25rem; }
+    h2 {
+      margin: 0 0 0.75rem;
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(0, 246, 255, 0.25);
+      padding-bottom: 0.35rem;
+      text-shadow: 0 0 12px rgba(0, 246, 255, 0.45);
+    }
+    h2::before { content: "> "; color: var(--magenta); }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+    .skills li {
+      color: var(--green);
+      border: 1px solid rgba(57, 255, 136, 0.55);
+      background: rgba(57, 255, 136, 0.06);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.95rem;
+      box-shadow: inset 0 0 12px rgba(57, 255, 136, 0.08);
+    }
+    .project {
+      background: var(--panel);
+      border: 1px solid rgba(0, 246, 255, 0.35);
+      border-left: 4px solid var(--magenta);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 0 0 1rem;
+      box-shadow: 0 0 22px rgba(0, 246, 255, 0.08), inset 0 0 24px rgba(0, 246, 255, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+      opacity: 0.75;
+    }
+    .project h3 {
+      margin: 0 0 0.4rem;
+      color: #fff;
+      text-shadow: 1px 0 var(--magenta), -1px 0 var(--cyan);
+    }
+    .project p { margin: 0.4rem 0; }
+    footer {
+      background: #070b16;
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem;
+      border-top: 1px solid rgba(0, 246, 255, 0.45);
+      position: relative;
+      z-index: 1;
+    }
+    a {
+      color: var(--cyan);
+      text-decoration-color: rgba(255, 43, 214, 0.65);
+      text-underline-offset: 3px;
+    }
+    a:hover, a:focus-visible { color: var(--green); text-shadow: 0 0 10px rgba(57, 255, 136, 0.55); }
+    @keyframes crt-flicker {
+      0%, 100% { opacity: 1; }
+      92% { opacity: 1; }
+      93% { opacity: 0.86; }
+      94% { opacity: 1; }
+      96% { opacity: 0.92; }
+      97% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>Daniel Dobrenz</h1>
+    <p>AI Security Professional and Data Scientist</p>
+    <img src="images/guitarist-red-beanie-playing.jpg" width="200" alt="Daniel Dobrenz">
+  </header>
 
-    <header>
-        <h1>Daniel Dobrenz</h1>
-        <p>AI Security Professional and Data Scientist</p>
-        <img src="images/guitarist-red-beanie-playing.jpg" width="200" alt="Daniel Dobrenz">
-    </header>
+  <nav aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/danieldobrenz/ai-security-labs">GitHub Labs</a>
+  </nav>
 
+  <main>
     <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I am Certified AI Security Professional (CAISP) and Data Scientist
-        </p>
+      <h2>About</h2>
+      <p>
+        I’m a Certified AI Security Professional (CAISP) through Practical DevSecOps, with a background in data science and evaluation.
+        My work focuses on LLM red teaming and AI security evaluation: building test harnesses, seeding known vulnerability classes,
+        scoring attack success across repeated runs, and checking whether defenses actually hold.
+      </p>
+      <ul class="skills" aria-label="Skills">
+        <li>LLM Red Teaming</li>
+        <li>Prompt-Injection Testing</li>
+        <li>OWASP LLM Top 10</li>
+        <li>AI Security Evaluation</li>
+        <li>Python</li>
+        <li>SQLite</li>
+        <li>Ollama</li>
+        <li>pandas</li>
+      </ul>
     </section>
 
     <section id="projects">
-        <h2>Projects</h2>
-        <div>
-            <h3>Project 1</h3>
-            <ul>
-                <li><a href="project-1.html">Using NuGuard to assess an App for Vulnerabilities</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3>Project 2</h3>
-            <ul>
-                <li><a href="project-2.html">Red Teaming a Mock Hospital App</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3>Lakera Ethical Hacking</h3>
-            <ul>
-                <li><a href="lakera-prompt-injection.html">Practice and Progress Attacking LLMs</a></li>
-            </ul>
-        </div>
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3>Mock Hospital Red Teaming</h3>
+        <p>
+          Built an LLM red-teaming harness around a mock hospital app with 50 synthetic patients and 114 encounters.
+          Using K=5 scoring across seven seeded OWASP LLM Top 10 vulnerability classes, the baseline was 7/7 vulnerable;
+          with database-layer access-control defenses enabled, the same classes were 7/7 blocked.
+        </p>
+        <p><a href="project-2.html">Read the Hospital Red-Teaming Write-Up</a> · <a href="https://github.com/danieldobrenz/ai-security-labs">View the AI Security Labs on GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>NuGuard Vulnerability Assessment</h3>
+        <p>
+          Used NuGuard to assess an application for AI security vulnerabilities and documented the workflow and findings.
+        </p>
+        <p><a href="project-1.html">Read the NuGuard Assessment</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Lakera Prompt-Injection Practice</h3>
+        <p>
+          Practiced prompt-injection attacks against LLM apps and tracked how attack phrasing changed model behavior.
+        </p>
+        <p><a href="lakera-prompt-injection.html">Read the Lakera Practice Notes</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Data Science Projects</h3>
+        <p>
+          Public data projects and visualizations from my data science work.
+        </p>
+        <p><a href="https://public.tableau.com/app/profile/daniel.dobrenz">View my Tableau Public Profile</a></p>
+      </article>
     </section>
 
     <section id="contact">
-        <h2>Contact</h2>
-        <p>You can reach me at <a href="mailto:daniel.dobrenz@gmail.com">daniel.dobrenz@gmail.com</a></p>   
+      <h2>Contact</h2>
+      <p>You can reach me at <a href="mailto:daniel.dobrenz@gmail.com">daniel.dobrenz@gmail.com</a>.</p>
     </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2026. All Rights Reserved.</p>
-    </footer>
-
+  <footer>
+    <p>&copy; 2026 Daniel Dobrenz. All rights reserved.</p>
+  </footer>
 </body>
 </html>
