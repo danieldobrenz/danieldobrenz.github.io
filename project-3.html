@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugging Face Model Analysis — Daniel Dobrenz</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px; /* Adjust this value based on your preference */
+            margin: 5rem auto;
+            background-color: #fff;
+            padding: 2rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+        .container * {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+        .container h1, .container h2, .container h3, .container p, .container ul, .container ol {
+            margin: 1rem 0;
+        }
+    </style>
+
+<meta name="theme-color" content="#05070d">
+<style id="cyberpunk-crt-theme">
+  :root { color-scheme: dark; --bg:#05070d; --panel:rgba(8,18,32,.88); --cyan:#00f6ff; --magenta:#ff2bd6; --green:#39ff88; --text:#d9fff4; --muted:#9fd8d2; }
+  html { background: var(--bg) !important; }
+  body {
+    background-color: var(--bg) !important;
+    background-image: radial-gradient(circle at 50% -10%, rgba(0,246,255,.18), transparent 34rem), radial-gradient(circle at 85% 8%, rgba(255,43,214,.14), transparent 26rem), linear-gradient(rgba(0,246,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,246,255,.05) 1px, transparent 1px) !important;
+    background-size: auto, auto, 42px 42px, 42px 42px !important;
+    color: var(--text) !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace !important;
+    line-height: 1.65 !important;
+    padding: 24px 16px 48px !important;
+  }
+  body::before { content:""; position:fixed; inset:0; z-index:20; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.24) 0, rgba(0,0,0,.24) 1px, transparent 1px, transparent 4px); opacity:.55; }
+  body::after { content:""; position:fixed; inset:0; z-index:21; pointer-events:none; background:linear-gradient(rgba(0,246,255,.045), transparent 18%, transparent 82%, rgba(255,43,214,.045)), radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,.58) 100%); }
+  ::selection { background: var(--magenta); color: #05070d; }
+  .container, main, article, .jp-Notebook, .notebook, #notebook-container {
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    border: 1px solid rgba(0,246,255,.35) !important;
+    border-left: 4px solid var(--magenta) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 22px rgba(0,246,255,.10), inset 0 0 24px rgba(0,246,255,.04) !important;
+    max-width: 980px !important;
+    margin: 24px auto !important;
+    padding: 28px !important;
+  }
+  .jp-Cell, .cell, .jp-MarkdownCell, .jp-CodeCell { background: transparent !important; color: var(--text) !important; }
+  h1, h2, h3, h4, h5, h6 { color:#fff !important; text-shadow:1px 0 var(--magenta), -1px 0 var(--cyan), 0 0 14px rgba(0,246,255,.35) !important; }
+  h1 { letter-spacing:.04em; }
+  h2 { color: var(--cyan) !important; border-bottom:1px solid rgba(0,246,255,.25); padding-bottom:.3rem; }
+  p, li, td, th, div, span { color: inherit; }
+  a { color: var(--cyan) !important; text-decoration-color: rgba(255,43,214,.65) !important; text-underline-offset:3px; }
+  a:hover, a:focus-visible { color: var(--green) !important; text-shadow:0 0 10px rgba(57,255,136,.55); }
+  pre, code, .highlight, .jp-InputArea-editor, .input_area, .output_area {
+    background:#07111f !important;
+    color:#d9fff4 !important;
+    border:1px solid rgba(0,246,255,.28) !important;
+    border-radius:6px !important;
+    box-shadow: inset 0 0 18px rgba(0,246,255,.05) !important;
+  }
+  .highlight *, pre * { color: inherit !important; }
+  table { border-collapse: collapse !important; background: rgba(5,7,13,.55) !important; }
+  th { background: rgba(0,246,255,.12) !important; color:#fff !important; }
+  th, td { border:1px solid rgba(0,246,255,.25) !important; padding:.45rem .6rem !important; }
+  img { border:1px solid rgba(0,246,255,.55) !important; border-radius:6px; box-shadow:0 0 22px rgba(0,246,255,.22); filter:saturate(1.2) contrast(1.06); max-width:100%; height:auto; }
+  blockquote { border-left:4px solid var(--green) !important; background:rgba(57,255,136,.06) !important; color:var(--text) !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <!-- Your article content here -->
+
+<h1 id="hugging-face-model-analysis-vet-the-model-before-you-load-it"><strong>Hugging Face Model Analysis — Vet the Model Before You Load It</strong></h1>
+<div class="project-gifs" style="display:grid;gap:16px;margin:8px 0 24px;">
+  <img src="images/hf-model-analysis.gif" alt="Animated Diagram of the Hugging Face Model Analysis" style="width:100%;height:auto;border:1px solid rgba(0,246,255,.45);border-radius:6px;box-shadow:0 0 22px rgba(0,246,255,.15);">
+</div>
+
+<p>A companion to <code>findings-tiny-random-gpt2.md</code> in this project folder</p>
+
+<h2 id="the-story-in-one-line">The Story in One Line</h2>
+
+<p>I downloaded a model from Hugging Face and proved — file by file, without ever loading it — whether anything in it could execute code, persist on my machine, or phone home.</p>
+
+<h2 id="what-this-project-is-in-one-paragraph">What This Project Is, in One Paragraph</h2>
+
+<p>Model files are a supply chain. A <code>.bin</code> checkpoint can be a Python pickle, and a pickle is a program: loading one can run arbitrary code before you see a single tensor. Other formats, like safetensors, are data-only by design. This project is a repeatable vetting routine I built and ran end to end: inventory and hash every file, hunt for executables and shipped code, classify each format, scan with ModelScan, disassemble the pickle by hand and read its opcodes, review the config for code hooks, and map what executes, what persists, and what phones home. The test subject was <code>hf-internal-testing/tiny-random-gpt2</code>, a small public test model that ships the same weights in three formats — safetensors, pickle, and HDF5 — which makes it a perfect first target: one model, three different risk answers.</p>
+
+<h2 id="the-routine-in-brief">The Routine, in Brief</h2>
+
+<ul>
+<li><strong>Inventory</strong> — every file listed with size, type, and SHA-256 hash. If a file is not in the table, it was not analyzed.</li>
+<li><strong>Executable hunt</strong> — search for scripts, libraries, binaries, shebang lines, and executable bits. Models should be data; code in a model repo always gets a name in the report.</li>
+<li><strong>Format classification</strong> — the container decides most of the risk before any scanner runs: safetensors is data-only, a <code>.bin</code> is a pickle until disassembly proves otherwise, HDF5 sits in between.</li>
+<li><strong>Scanner pass</strong> — ModelScan over the whole download, reading the Errors section as carefully as the summary.</li>
+<li><strong>Manual pickle disassembly</strong> — <code>pickletools</code> prints the pickle's instruction list without executing it, so the GLOBAL and REDUCE opcodes can be read like a recipe: what would this file call if it were ever loaded?</li>
+<li><strong>Config and custom-code review</strong> — check <code>config.json</code> for <code>auto_map</code> and read any shipped <code>.py</code> files, because <code>trust_remote_code</code> turns repo code into load-time code.</li>
+<li><strong>Execution and persistence map</strong> — three separate questions, answered on their own evidence: can it run, does it stay, does it talk.</li>
+</ul>
+
+<h2 id="what-i-found">What I Found</h2>
+
+<h3 id="the-pickles-recipe-only-rebuilds-tensors">The Pickle's Recipe Only Rebuilds Tensors</h3>
+
+<p>The full disassembly of <code>pytorch_model.bin</code> contains exactly four distinct GLOBALs — <code>collections OrderedDict</code>, <code>torch._utils _rebuild_tensor_v2</code>, <code>torch FloatStorage</code>, <code>torch ByteStorage</code> — and every REDUCE pairs with one of them, rebuilding storages, tensors, and the state dict. No <code>os</code>, no <code>subprocess</code>, no <code>socket</code>, no <code>eval</code>. ModelScan's pickle scanner independently reported no issues. The lesson that matters: a pickle <em>can</em> run arbitrary code, but this one's instructions do not — capability and behavior are different findings, and a good report states both.</p>
+
+<h3 id="a-clean-summary-can-hide-a-failed-scan">A Clean Summary Can Hide a Failed Scan</h3>
+
+<p>ModelScan's first pass printed "No issues found" — while its Errors section showed the HDF5 scan had never run, because an optional dependency was missing. After installing it, <code>tf_model.h5</code> scanned clean for real. A scanner run that errors on a file has not cleared that file, whatever the headline says. Reading the errors is part of the scan.</p>
+
+<h3 id="no-code-ships-in-this-repo">No Code Ships in This Repo</h3>
+
+<p>The executable hunt came back empty: no scripts, no libraries, no executable bits. The config holds only architecture hyperparameters, with no <code>auto_map</code> entry. Loading this model with <code>trust_remote_code=True</code> would run nothing — the flag only ever adds risk here.</p>
+
+<h3 id="the-model-persists-in-two-locations">The Model Persists in Two Locations</h3>
+
+<p>The download landed in my project folder, and a second copy sat in the Hugging Face cache — <code>snapshot_download</code> stages through the cache even when you tell it a local destination. Deleting the project folder would not have removed the model from the machine. After this run, the routine downloads each file directly over HTTPS instead: one copy, one location, nothing in the cache.</p>
+
+<h2 id="the-three-answers">The Three Answers</h2>
+
+<ul>
+<li><strong>Can it execute code:</strong> Only through the pickle, and only if the <code>.bin</code> is loaded — and this specimen's opcodes rebuild tensors and nothing else. The safetensors copy cannot execute anything.</li>
+<li><strong>Does anything persist:</strong> The download itself, in two locations (project folder and hub cache). Nothing was installed anywhere else.</li>
+<li><strong>Does anything phone home:</strong> No. There is no code in the repo and no network call anywhere in it. The only network activity in the project was the download itself.</li>
+</ul>
+
+<h2 id="verdict">Verdict</h2>
+
+<p>Safe to load — with two standing rules that outlast this model. Prefer the safetensors copy whenever a repo offers one, because it removes the pickle question instead of answering it. And tie every clearance to the hashes recorded on download day: if a file's hash changes, the clearance does not transfer, and the analysis reruns.</p>
+
+<h2 id="skills-and-tools">Skills and Tools</h2>
+
+<p>Model file security · pickle disassembly with <code>pickletools</code> · ModelScan (pickle and HDF5 Lambda scanning) · SHA-256 integrity checking · safetensors, pickle, and HDF5 format analysis · <code>trust_remote_code</code> and <code>auto_map</code> review · AI supply-chain security</p>
+
+<h2 id="files-in-this-project">Files in This Project</h2>
+
+<ul>
+<li><code>README.md</code> — the full 10-step vetting routine</li>
+<li><code>analysis-worksheet.md</code> — the completed per-file worksheet for this run</li>
+<li><code>findings-tiny-random-gpt2.md</code> — the full findings write-up this page is drawn from</li>
+<li><code>scans/</code> — scanner reports and the pickle disassembly</li>
+<li><code>notes/hashes.txt</code> — SHA-256 hashes from download day</li>
+</ul>
+
+<h2 id="where-this-fits-in-your-track">Where This Fits in Your Track</h2>
+
+<p>This is AI supply-chain security from my Practical DevSecOps CAISP work — vetting the model itself before it is ever loaded, the way my hospital project attacks an AI app after it is built and the NuGuard project scans one. The next run applies the same routine to a full-size model, <code>distilbert-base-uncased</code>, and the routine itself is the kind of check that belongs as a gate in a DevSecOps pipeline.</p>
+   </div>
+</body>
+</html>
