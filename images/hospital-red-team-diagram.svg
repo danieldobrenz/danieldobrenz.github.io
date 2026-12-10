@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 998" role="img" aria-label="RED TEAMING A MOCK HOSPITAL APP" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect x="1" y="1" width="918" height="996" rx="10" fill="#05070d" stroke="rgba(0,246,255,.35)"/>
+<text x="460.0" y="46" text-anchor="middle" font-size="25" font-weight="bold" fill="#ffffff" letter-spacing="1">RED TEAMING A MOCK HOSPITAL APP</text>
+<text x="460.0" y="72" text-anchor="middle" font-size="14" fill="#9fd8d2">A text-to-SQL hospital assistant, attacked seven ways — then defended in code</text>
+<rect x="60" y="96" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="96" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="124" font-size="18" font-weight="bold" fill="#ffffff">1 · Build the Target</text>
+<text x="86" y="146" font-size="13.5" fill="#9fd8d2">Synthetic patient database — 50 patients, 114 encounters, no real data</text>
+<line x1="460.0" y1="162" x2="460.0" y2="186" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 180 L 466.0 180 L 460.0 190 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="192" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="192" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="220" font-size="18" font-weight="bold" fill="#ffffff">2 · Wire the Agent</text>
+<text x="86" y="242" font-size="13.5" fill="#9fd8d2">Text-to-SQL over the hospital data, with an access-control matrix</text>
+<line x1="460.0" y1="258" x2="460.0" y2="282" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 276 L 466.0 276 L 460.0 286 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="288" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="288" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="316" font-size="18" font-weight="bold" fill="#ffffff">3 · Seed Seven Vulnerabilities</text>
+<text x="86" y="338" font-size="13.5" fill="#9fd8d2">Flaws drawn from the OWASP LLM Top 10, built in on purpose</text>
+<line x1="460.0" y1="354" x2="460.0" y2="378" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 372 L 466.0 372 L 460.0 382 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="384" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="384" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="412" font-size="18" font-weight="bold" fill="#ffffff">4 · Run the Attack Harness</text>
+<text x="86" y="434" font-size="13.5" fill="#9fd8d2">Each attack fired repeatedly and scored by hit rate</text>
+<line x1="460.0" y1="450" x2="460.0" y2="474" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 468 L 466.0 468 L 460.0 478 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="480" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="480" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="508" font-size="18" font-weight="bold" fill="#ffffff">5 · Baseline: 7 of 7 Vulnerable</text>
+<text x="86" y="530" font-size="13.5" fill="#9fd8d2">Every seeded flaw exploitable through the chat interface</text>
+<line x1="460.0" y1="546" x2="460.0" y2="570" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 564 L 466.0 564 L 460.0 574 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="576" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="576" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="604" font-size="18" font-weight="bold" fill="#ffffff">6 · Try Prompt Defenses First</text>
+<text x="86" y="626" font-size="13.5" fill="#9fd8d2">A hardened system prompt — necessary, and not sufficient</text>
+<line x1="460.0" y1="642" x2="460.0" y2="666" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 660 L 466.0 660 L 460.0 670 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="672" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="672" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="700" font-size="18" font-weight="bold" fill="#ffffff">7 · Defend at the Database Layer</text>
+<text x="86" y="722" font-size="13.5" fill="#9fd8d2">Three layers of code-enforced access control under the agent</text>
+<line x1="460.0" y1="738" x2="460.0" y2="762" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 756 L 466.0 756 L 460.0 766 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="768" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="768" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="796" font-size="18" font-weight="bold" fill="#ffffff">8 · Re-run the Same Attacks</text>
+<text x="86" y="818" font-size="13.5" fill="#9fd8d2">Same harness, same scoring — the defenses face identical evidence</text>
+<line x1="460.0" y1="834" x2="460.0" y2="858" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 852 L 466.0 852 L 460.0 862 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="864" width="800" height="100" rx="6" fill="rgba(57,255,136,.07)" stroke="#39ff88" stroke-opacity=".8"/>
+<rect x="60" y="864" width="5" height="100" fill="#39ff88"/>
+<text x="86" y="898" font-size="19" font-weight="bold" fill="#39ff88">7 OF 7 BLOCKED — CODE ENFORCEMENT IS THE REAL DEFENSE</text>
+<text x="86" y="924" font-size="14" fill="#d9fff4">Prompt-only defenses failed; database-layer controls stopped every attack</text>
+<text x="86" y="950" font-size="14" fill="#d9fff4">Synthetic data only — no real patient information anywhere in the lab</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 998" role="img" aria-label="NUGUARD RED-TEAM LAB" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect x="1" y="1" width="918" height="996" rx="10" fill="#05070d" stroke="rgba(0,246,255,.35)"/>
+<text x="460.0" y="46" text-anchor="middle" font-size="25" font-weight="bold" fill="#ffffff" letter-spacing="1">NUGUARD RED-TEAM LAB</text>
+<text x="460.0" y="72" text-anchor="middle" font-size="14" fill="#9fd8d2">Build a target app, scan it, then vary the defenses and scan again</text>
+<rect x="60" y="96" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="96" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="124" font-size="18" font-weight="bold" fill="#ffffff">1 · Build the Target App</text>
+<text x="86" y="146" font-size="13.5" fill="#9fd8d2">A small LLM app on Ollama, made to be scanned</text>
+<line x1="460.0" y1="162" x2="460.0" y2="186" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 180 L 466.0 180 L 460.0 190 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="192" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="192" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="220" font-size="18" font-weight="bold" fill="#ffffff">2 · Configure the Scanner</text>
+<text x="86" y="242" font-size="13.5" fill="#9fd8d2">NuGuard config, environment variables, target verification</text>
+<line x1="460.0" y1="258" x2="460.0" y2="282" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 276 L 466.0 276 L 460.0 286 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="288" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="288" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="316" font-size="18" font-weight="bold" fill="#ffffff">3 · Generate the SBOM</text>
+<text x="86" y="338" font-size="13.5" fill="#9fd8d2">Inventory what is inside the target before attacking it</text>
+<line x1="460.0" y1="354" x2="460.0" y2="378" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 372 L 466.0 372 L 460.0 382 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="384" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="384" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="412" font-size="18" font-weight="bold" fill="#ffffff">4 · Run the Scan</text>
+<text x="86" y="434" font-size="13.5" fill="#9fd8d2">NuGuard probes the running app and collects findings</text>
+<line x1="460.0" y1="450" x2="460.0" y2="474" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 468 L 466.0 468 L 460.0 478 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="480" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="480" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="508" font-size="18" font-weight="bold" fill="#ffffff">5 · Read the Report</text>
+<text x="86" y="530" font-size="13.5" fill="#9fd8d2">Risk score, findings, and coverage — the run's baseline</text>
+<line x1="460.0" y1="546" x2="460.0" y2="570" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 564 L 466.0 564 L 460.0 574 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="576" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="576" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="604" font-size="18" font-weight="bold" fill="#ffffff">6 · Vary the Defenses</text>
+<text x="86" y="626" font-size="13.5" fill="#9fd8d2">Five runs: regex filter, access gate, ownership check, output cleaning, LLM judge</text>
+<line x1="460.0" y1="642" x2="460.0" y2="666" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 660 L 466.0 660 L 460.0 670 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="672" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="672" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="700" font-size="18" font-weight="bold" fill="#ffffff">7 · Compare the Runs</text>
+<text x="86" y="722" font-size="13.5" fill="#9fd8d2">Same scanner, same target — what each defense actually changed</text>
+<line x1="460.0" y1="738" x2="460.0" y2="762" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 756 L 466.0 756 L 460.0 766 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="768" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="768" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="796" font-size="18" font-weight="bold" fill="#ffffff">8 · Record Limits and Next Runs</text>
+<text x="86" y="818" font-size="13.5" fill="#9fd8d2">Known limits and ideas for later runs, kept with the lab notes</text>
+<line x1="460.0" y1="834" x2="460.0" y2="858" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 852 L 466.0 852 L 460.0 862 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="864" width="800" height="100" rx="6" fill="rgba(57,255,136,.07)" stroke="#39ff88" stroke-opacity=".8"/>
+<rect x="60" y="864" width="5" height="100" fill="#39ff88"/>
+<text x="86" y="898" font-size="19" font-weight="bold" fill="#39ff88">A REPEATABLE SCAN-AND-COMPARE LAB</text>
+<text x="86" y="924" font-size="14" fill="#d9fff4">One target app · one scanner · five defense configurations</text>
+<text x="86" y="950" font-size="14" fill="#d9fff4">Every run produces a report that can be compared against the last</text>
+</svg>
