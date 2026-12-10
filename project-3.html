@@ -93,7 +93,7 @@
   <img src="images/hf-model-analysis.gif" alt="Animated Diagram of the Hugging Face Model Analysis" style="width:100%;height:auto;border:1px solid rgba(0,246,255,.45);border-radius:6px;box-shadow:0 0 22px rgba(0,246,255,.15);">
 </div>
 
-<p>A companion to <code>findings-tiny-random-gpt2.md</code> in this project folder</p>
+<p>A companion to <code>findings-tiny-random-gpt2.md</code> and <code>findings-distilbert.md</code> in this project folder</p>
 
 <h2 id="the-story-in-one-line">The Story in One Line</h2>
 
@@ -145,6 +145,28 @@
 
 <p>Safe to load — with two standing rules that outlast this model. Prefer the safetensors copy whenever a repo offers one, because it removes the pickle question instead of answering it. And tie every clearance to the hashes recorded on download day: if a file's hash changes, the clearance does not transfer, and the analysis reruns.</p>
 
+<h2 id="run-two-distilbert">Run Two: DistilBERT</h2>
+
+<p>The second run pointed the same routine at a real, widely used model — <code>distilbert/distilbert-base-uncased</code>, 12 files and about 1.5 GB, shipping its weights in five formats at once: safetensors, a PyTorch pickle, TensorFlow HDF5, Flax MessagePack, and a Rust-exported TorchScript archive. This time the download went file by file over HTTPS, and every large file's SHA-256 matched the hash Hugging Face itself publishes for the repo — the files on disk are bit-for-bit the files of record.</p>
+
+<h3 id="a-legacy-pickle-that-hides-its-own-recipe">A Legacy Pickle That Hides Its Own Recipe</h3>
+
+<p>The <code>pytorch_model.bin</code> turned out to be PyTorch's legacy serialization format — a sequence of pickles that opens with a magic number, so a naive <code>pickletools</code> pass reads the 16-byte header and stops. Picklescan, which understands the legacy layout, inventoried the full graph: zero suspicious and zero dangerous globals, and ModelScan agreed. The format decides which tools can even see the evidence — part of the analyst's job is noticing when a tool has gone quietly blind.</p>
+
+<h3 id="the-archive-that-ships-code">The Archive That Ships Code</h3>
+
+<p>The run's headline finding came from opening <code>rust_model.ot</code> by hand. It is a TorchScript archive: alongside 106 tensor files sit a <code>data.pkl</code> (exactly four GLOBALs — the module class and the usual tensor-rebuild machinery), a 4-byte empty <code>constants.pkl</code>, and a <code>code/</code> folder. Its <code>__torch__.py</code> is 110 lines of parameter declarations and nothing else — I read all of it — while the model's forward pass travels as a compiled graph that runs inside the TorchScript interpreter, a closed runtime whose operations are tensor math, with no filesystem or network access. No scanner flagged any of this: ModelScan does not scan TorchScript code, and the executable hunt cannot see inside a container. Opening containers by hand is in the routine for exactly this reason.</p>
+
+<h3 id="run-twos-three-answers">Run Two's Three Answers</h3>
+
+<ul>
+<li><strong>Can it execute code:</strong> The pickles would run their opcodes in an unpickler — tensor rebuilds only. The <code>.ot</code> runs a compiled graph by design, bounded to TorchScript's sandboxed operations. Safetensors and MessagePack have no code path at all.</li>
+<li><strong>Does anything persist:</strong> One folder only — the download itself and my unzipped working copy of the archive. The isolated download staged nothing in the Hugging Face cache; no cache directory exists on the machine.</li>
+<li><strong>Does anything phone home:</strong> No. No loadable file contains a network mechanism, and the only URLs in the download are documentation links in the README and LICENSE.</li>
+</ul>
+
+<p><strong>Run two verdict:</strong> Safe to load — prefer the safetensors copy, with the clearance tied to the recorded hashes, same as run one.</p>
+
 <h2 id="skills-and-tools">Skills and Tools</h2>
 
 <p>Model file security · pickle disassembly with <code>pickletools</code> · ModelScan (pickle and HDF5 Lambda scanning) · SHA-256 integrity checking · safetensors, pickle, and HDF5 format analysis · <code>trust_remote_code</code> and <code>auto_map</code> review · AI supply-chain security</p>
@@ -155,13 +177,15 @@
 <li><code>README.md</code> — the full 10-step vetting routine</li>
 <li><code>analysis-worksheet.md</code> — the completed per-file worksheet for this run</li>
 <li><code>findings-tiny-random-gpt2.md</code> — the full findings write-up this page is drawn from</li>
+<li><code>analysis-worksheet-distilbert.md</code> — the per-file worksheet for the DistilBERT run</li>
+<li><code>findings-distilbert.md</code> — the full findings write-up for run two</li>
 <li><code>scans/</code> — scanner reports and the pickle disassembly</li>
 <li><code>notes/hashes.txt</code> — SHA-256 hashes from download day</li>
 </ul>
 
 <h2 id="where-this-fits-in-your-track">Where This Fits in Your Track</h2>
 
-<p>This is AI supply-chain security from my Practical DevSecOps CAISP work — vetting the model itself before it is ever loaded, the way my hospital project attacks an AI app after it is built and the NuGuard project scans one. The next run applies the same routine to a full-size model, <code>distilbert-base-uncased</code>, and the routine itself is the kind of check that belongs as a gate in a DevSecOps pipeline.</p>
+<p>This is AI supply-chain security from my Practical DevSecOps CAISP work — vetting the model itself before it is ever loaded, the way my hospital project attacks an AI app after it is built and the NuGuard project scans one. The second run applied the same routine to a full-size production model, <code>distilbert-base-uncased</code>, and surfaced the format lessons — legacy pickles and TorchScript archives — that a scanner-only pass would have missed. The routine itself is the kind of check that belongs as a gate in a DevSecOps pipeline.</p>
    </div>
 </body>
 </html>
