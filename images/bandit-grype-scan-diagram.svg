@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 692" role="img" aria-label="Diagram of the Bandit and Grype scan of the hospital project" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect x="1" y="1" width="918" height="690" rx="10" fill="#05070d" stroke="rgba(0,246,255,.35)"/>
+<text x="460.0" y="46" text-anchor="middle" font-size="25" font-weight="bold" fill="#ffffff" letter-spacing="1">SCAN THE CODE · SCAN THE PACKAGES</text>
+<text x="460.0" y="72" text-anchor="middle" font-size="14" fill="#9fd8d2">Two scanners over the hospital project — every finding read and triaged by hand</text>
+<rect x="60" y="96" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="96" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="124" font-size="18" font-weight="bold" fill="#ffffff">The Target — One Project, Two Halves</text>
+<text x="86" y="146" font-size="13.5" fill="#9fd8d2">8 Python files · 1,097 lines of code · 2 requirements files · 52 packages</text>
+<line x1="460.0" y1="162" x2="460.0" y2="186" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 180 L 466.0 180 L 460.0 190 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="192" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="192" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="220" font-size="18" font-weight="bold" fill="#ffffff">Bandit 1.9.4 — SAST, the Code</text>
+<text x="86" y="242" font-size="13.5" fill="#9fd8d2">66 warnings: 63 × B311 random · 3 × B608 SQL — all in hospital_core.py, counted ×3 copies</text>
+<line x1="460.0" y1="258" x2="460.0" y2="282" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 276 L 466.0 276 L 460.0 286 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="288" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="288" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="316" font-size="18" font-weight="bold" fill="#ffffff">Triage — Read the Code Behind the Flag</text>
+<text x="86" y="338" font-size="13.5" fill="#9fd8d2">B311 is the data generator · B608 uses hardcoded columns and bound values → 0 confirmed flaws</text>
+<line x1="460.0" y1="354" x2="460.0" y2="378" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 372 L 466.0 372 L 460.0 382 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="384" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="384" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="412" font-size="18" font-weight="bold" fill="#ffffff">Grype 0.122.1 — SCA, the Packages</text>
+<text x="86" y="434" font-size="13.5" fill="#9fd8d2">3 advisories: certifi Critical · opentelemetry-api Medium · setuptools Low (Windows-only)</text>
+<line x1="460.0" y1="450" x2="460.0" y2="474" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 468 L 466.0 468 L 460.0 478 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="480" width="800" height="66" rx="6" fill="rgba(8,18,32,.88)" stroke="#00f6ff" stroke-opacity=".55"/>
+<rect x="60" y="480" width="5" height="66" fill="#ff2bd6"/>
+<text x="86" y="508" font-size="18" font-weight="bold" fill="#ffffff">The Fix — Version-pin Bumps</text>
+<text x="86" y="530" font-size="13.5" fill="#9fd8d2">certifi → 2026.10.19 · opentelemetry-api → 1.45.2 · setuptools → 84.1.0</text>
+<line x1="460.0" y1="546" x2="460.0" y2="570" stroke="#00f6ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M 454.0 564 L 466.0 564 L 460.0 574 Z" fill="#00f6ff" fill-opacity=".8"/>
+<rect x="60" y="576" width="800" height="92" rx="6" fill="rgba(57,255,136,.07)" stroke="#39ff88" stroke-opacity=".8"/>
+<rect x="60" y="576" width="5" height="92" fill="#39ff88"/>
+<text x="86" y="610" font-size="19" font-weight="bold" fill="#39ff88">VERDICT — CODE CLEAN · DEPENDENCIES FIXED</text>
+<text x="86" y="636" font-size="14" fill="#d9fff4">Bandit: 66 warnings, 0 confirmed flaws after triage</text>
+<text x="86" y="656" font-size="14" fill="#d9fff4">Grype re-scan after the fixes: 0 vulnerability matches</text>
+</svg>
