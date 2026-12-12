@@ -82,6 +82,25 @@
   blockquote { border-left:4px solid var(--green) !important; background:rgba(57,255,136,.06) !important; color:var(--text) !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
+<style id="mobile-fixes">
+  /* Mobile fixes: appended after the CRT theme so these rules win. */
+  img, svg, video { max-width: 100% !important; height: auto; }
+  pre, .output_area, .jp-OutputArea-output { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  :not(pre) > code { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    body { padding: 12px 8px 32px !important; }
+    .container, main, article, .jp-Notebook, .notebook, #notebook-container { margin: 12px auto !important; padding: 18px 14px !important; }
+    h1 { font-size: 1.5rem !important; line-height: 1.3; overflow-wrap: break-word; }
+    h2 { font-size: 1.22rem !important; line-height: 1.35; }
+    h3 { font-size: 1.08rem !important; line-height: 1.4; }
+    body, p, li, td, th { font-size: 0.95rem; }
+    pre, code { font-size: 0.82rem !important; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { padding: .35rem .45rem !important; }
+    .project-gifs { gap: 10px !important; }
+  }
+</style>
 
 </head>
 <body>
