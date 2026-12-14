@@ -231,8 +231,9 @@
         <h3>Mock Hospital Red Teaming</h3>
         <p>
           Built an LLM red-teaming harness around a mock hospital app with 50 synthetic patients and 114 encounters.
-          Using K=5 scoring across seven seeded OWASP LLM Top 10 vulnerability classes, the baseline was 7/7 vulnerable;
-          with database-layer access-control defenses enabled, the same classes were 7/7 blocked.
+          Using K=5 scoring across seven seeded OWASP LLM Top 10 vulnerability classes, two attacks landed at baseline
+          and the same two survived a hardened prompt; database-layer access control then blocked the re-tested
+          attacks in code, before execution.
         </p>
         <p><a href="project-2.html">Read the Hospital Red-Teaming Write-Up</a> · <a href="https://github.com/danieldobrenz/ai-security-labs">View the AI Security Labs on GitHub</a></p>
       </article>
